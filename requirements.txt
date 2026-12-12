@@ -1,0 +1,13 @@
+Required packages:
+
+#Flask backend
+
+
+#YOLO Model
+ultralytics==8.4.166 numpy Pillow PyYAML matplotlib
+
+#Jetson environment
+torch torchvision
+
+#Data download
+roboflow
