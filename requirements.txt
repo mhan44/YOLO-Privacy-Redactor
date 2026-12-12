@@ -1,13 +1,19 @@
-Required packages:
 
 #Flask backend
-
+Flask
+Flask-Cors
 
 #YOLO Model
-ultralytics==8.4.166 numpy Pillow PyYAML matplotlib
+ultralytics==8.4.166
+numpy==1.26.4
+Pillow
+PyYAML
+matplotlib
+opencv-python-headless==4.10.0.84
 
 #Jetson environment
-torch torchvision
+#torch (installed separately for Jetson CUDA compatibility)
+#torchvision (installed separately for Jetson)
 
 #Data download
 roboflow
