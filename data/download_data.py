@@ -30,3 +30,15 @@ plate_dataset = plate_project.version(13).download(
 )
 
 print("Plate dataset:", plate_dataset.location)
+
+#WIDER FACE dataset
+face_project = rf.workspace(
+    "large-benchmark-datasets"
+).project("wider-face-ndtcz")
+
+face_dataset = face_project.version(1).download(
+    "yolov8",
+    location=str(DATA_DIR / "face_wider")
+)
+
+print("WIDER FACE dataset:", face_dataset.location)

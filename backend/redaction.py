@@ -17,8 +17,16 @@ def redact_image(image_path):
 
     detector = PrivacyDetector()
 
-    # Detect faces and license plates
+    #Detect faces and license plates
     detections = detector.detect(image)
+
+    for detection in detections:
+        print(
+            f"Model: {detection['category']} | "
+            f"Class: {detection['class_name']} | "
+            f"Confidence: {detection['confidence']:.3f} | "
+            f"Bounding Box: {detection['bbox']}"
+        )
 
     redacted = image.copy()
 
@@ -74,6 +82,14 @@ def redact_array(image, detector, confidence=0.25):
         image,
         confidence=confidence
     )
+
+    for detection in detections:
+        print(
+            f"Model: {detection['category']} | "
+            f"Class: {detection['class_name']} | "
+            f"Confidence: {detection['confidence']:.3f} | "
+            f"Bounding Box: {detection['bbox']}"
+        )
 
     redacted = image.copy()
     height, width = redacted.shape[:2]

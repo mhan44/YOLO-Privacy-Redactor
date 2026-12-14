@@ -7,11 +7,12 @@ from ultralytics import YOLO
 ROOT = Path(__file__).resolve().parents[1]
 
 DATASETS = {
-    "face": ROOT / "data" / "face" / "data.yaml",
-    "license_plate": ROOT / "data" / "license_plate" / "data.yaml"
+    "face": ROOT / "data/face/data.yaml",
+    "face_wider": ROOT / "data/face_wider/data.yaml",
+    "license_plate": ROOT / "data/license_plate/data.yaml",
 }
 
-def train_model(target, epochs=3):
+def train_model(target, epochs=3, weights="yolo11n.pt"):
     DEVICE = 0 if torch.cuda.is_available() else "cpu"
     SEED = 1
     dataset = DATASETS[target]
@@ -25,7 +26,7 @@ def train_model(target, epochs=3):
     print("GPU:", torch.cuda.get_device_name(0))
     print("Training:", target)
 
-    model = YOLO("yolo11n.pt")
+    model = YOLO(weights)
 
     model.train(
         data=str(dataset),
@@ -49,7 +50,7 @@ if __name__ == "__main__":
 
     parser.add_argument(
         "--target",
-        choices=["face", "license_plate"],
+        choices=["face", "face_wider", "license_plate"],
         required=True
     )
 
@@ -59,6 +60,12 @@ if __name__ == "__main__":
         default=3
     )
 
+    parser.add_argument(
+    "--weights",
+    type=str,
+    default="yolo11n.pt"
+    )
+
     args = parser.parse_args()
 
-    train_model(args.target, args.epochs)
+    train_model(args.target, args.epochs, args.weights)

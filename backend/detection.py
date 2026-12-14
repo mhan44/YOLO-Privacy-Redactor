@@ -25,11 +25,12 @@ class PrivacyDetector:
         ]
 
         for category, model in models:
+            threshold = 0.10 if category == "face" else 0.50
 
             result = model.predict(
                 source=image,
-                conf=confidence,
-                imgsz=640,
+                conf=threshold,
+                imgsz=960,
                 device=0,
                 verbose=False
             )[0]
