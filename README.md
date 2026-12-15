@@ -6,8 +6,18 @@ npm create vite@latest frontend -- --template react-ts
 cd frontend
 npm install
 
+### In the jetson environment, in the root directory, not in in the docker container 
 npm run dev -- --host 0.0.0.0
 
 ## Running backend
 In the root directory, run:
 MPLBACKEND=Agg python backend/app.py
+
+## Application Demo
+The application automatically detects and blurs faces and license plates using YOLO.
+
+### Demo 1
+![Demo 1 - Face Redaction](docs/images/demo1.png)
+
+### Demo 2
+![Demo 2 - Face + Plate Redaction](docs/images/demo2.png)
