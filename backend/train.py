@@ -1,3 +1,4 @@
+
 from pathlib import Path
 import argparse
 import torch
@@ -12,13 +13,12 @@ DATASETS = {
     "license_plate": ROOT / "data/license_plate/data.yaml",
 }
 
-def train_model(target, epochs=3, weights="yolo11n.pt"):
+
+def train_model(target, epochs=3, weights="yolo11n.pt",
+                name=None, lr0=None, resume=False):
+
     DEVICE = 0 if torch.cuda.is_available() else "cpu"
     SEED = 1
-    dataset = DATASETS[target]
-
-    if not dataset.exists():
-        raise FileNotFoundError(dataset)
 
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA is unavailable.")
@@ -28,19 +28,42 @@ def train_model(target, epochs=3, weights="yolo11n.pt"):
 
     model = YOLO(weights)
 
-    model.train(
-        data=str(dataset),
-        epochs=epochs,
-        imgsz=640,
-        batch=4,
-        patience=15,
-        device=DEVICE,
-        workers=0,
-        seed=SEED,
-        project=str(ROOT / "runs"),
-        name=f"{target}_detection",
-        exist_ok=True
-    )
+    #Resume an interrupted training run
+    if resume:
+        model.train(
+            resume=True,
+            device=DEVICE,
+            workers=0
+        )
+        return
+
+    dataset = DATASETS[target]
+
+    if not dataset.exists():
+        raise FileNotFoundError(dataset)
+
+    #Standard training config
+    settings = {
+        "data": str(dataset),
+        "epochs": epochs,
+        "imgsz": 640,
+        "batch": 4,
+        "patience": 15,
+        "device": DEVICE,
+        "workers": 0,
+        "seed": SEED,
+        "project": str(ROOT / "runs"),
+        "name": name or f"{target}_detection",
+        "exist_ok": False
+    }
+
+    # Optional fine-tuning learning rate
+    if lr0 is not None:
+        settings["optimizer"] = "AdamW"
+        settings["lr0"] = lr0
+        settings["warmup_epochs"] = 0
+
+    model.train(**settings)
 
     print(f"{target} training complete.")
 
@@ -61,11 +84,35 @@ if __name__ == "__main__":
     )
 
     parser.add_argument(
-    "--weights",
-    type=str,
-    default="yolo11n.pt"
+        "--weights",
+        type=str,
+        default="yolo11n.pt"
+    )
+
+    parser.add_argument(
+        "--name",
+        type=str,
+        default=None
+    )
+
+    parser.add_argument(
+        "--lr0",
+        type=float,
+        default=None
+    )
+
+    parser.add_argument(
+        "--resume",
+        action="store_true"
     )
 
     args = parser.parse_args()
 
-    train_model(args.target, args.epochs, args.weights)
+    train_model(
+        args.target,
+        args.epochs,
+        args.weights,
+        args.name,
+        args.lr0,
+        args.resume
+    )
