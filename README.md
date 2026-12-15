@@ -17,7 +17,7 @@ MPLBACKEND=Agg python backend/app.py
 The application automatically detects and blurs faces and license plates using YOLO.
 
 ### Demo 1
-![Demo 1 - Face Redaction](images/demo1.png)
+![Demo 1 - Face Redaction](images/demo_1.png)
 
 ### Demo 2
-![Demo 2 - Face + Plate Redaction](images/demo2.png)
+![Demo 2 - Face + Plate Redaction](images/demo_2.png)
